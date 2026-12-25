@@ -1,0 +1,21 @@
+---
+// Ảnh chạy ngang tự động. Chỉ cần bỏ ảnh vào thư mục src/assets/dong-hanh (jpg, png, webp).
+const files = import.meta.glob('../assets/dong-hanh/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true }) as Record<string, { default: { src: string } }>;
+const images = Object.keys(files).sort().map((k) => files[k].default.src);
+const speed = Math.max(images.length * 6, 24);
+---
+{images.length > 0 && (
+  <section class="section alt gallery">
+    <div class="wrap">
+      <p class="eyebrow">Hình ảnh</p>
+      <h2>Đồng hành cùng doanh nghiệp</h2>
+    </div>
+    <div class="marquee" style={`--dur:${speed}s`}>
+      <div class="track">
+        {[...images, ...images].map((src, i) => (
+          <img src={src} alt="" loading="lazy" aria-hidden={i >= images.length ? 'true' : undefined} />
+        ))}
+      </div>
+    </div>
+  </section>
+)}

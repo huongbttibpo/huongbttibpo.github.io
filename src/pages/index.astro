@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Gallery from '../components/Gallery.astro';
+import portrait from '../assets/chan-dung.jpg';
+import { profile, stats, services, featured, industries, videos } from '../data/content';
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>{profile.name}</h1>
+        <p class="role">{profile.title}</p>
+        <p class="lead">{profile.tagline} {profile.intro}</p>
+        <div class="hero-actions">
+          <a class="btn" href="#lien-he">Trao đổi với chuyên gia <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-ghost" href="/du-an/">Xem dự án đã làm</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <Image src={portrait} alt={`Chân dung ${profile.name}`} widths={[320, 640]} sizes="(max-width: 900px) 200px, 320px" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap stats">
+    {stats.map((s) => <div class="stat"><b>{s.value}</b><span>{s.label}</span><small>{s.note}</small></div>)}
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><h2>Dịch vụ cho doanh nghiệp</h2></div>
+      <div class="grid g3">
+        {services.map((s) => (
+          <article class="card"><div class="ic"><Icon name={s.icon} /></div><h3>{s.title}</h3><p>{s.desc}</p></article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="head"><h2>Kinh nghiệm trải trên 5 nhóm ngành</h2></div>
+      {industries.map((g) => (
+        <div class="cap"><h3>{g.name}</h3><p><b>{g.items.length} dự án:</b> {g.highlight}{g.highlight.split(', ').length < g.items.length ? ' và các doanh nghiệp khác' : ''}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section alt home-proj">
+    <div class="wrap">
+      <div class="head">
+        <h2>Một số dự án đã tham gia</h2>
+        <a class="link" href="/du-an/">Xem đủ {industries.reduce((n, g) => n + g.items.length, 0)} dự án <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="grid g3">
+        {featured.map((p) => (
+          <article class="card proj">
+            <span class="tag">{p.tag}</span>
+            <p class="org">{p.org}</p>
+            <h3>{p.title}</h3>
+            <ul>{p.points.map((r) => <li><Icon name="check" size={16} />{r}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <h2>Nghe tôi chia sẻ về quy trình</h2>
+        <a class="link" href="/dao-tao/">Video và bài viết <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="grid g3">
+        {videos.map((v) => (
+          <a class="card linkcard" href={v.url} target="_blank" rel="noopener">
+            <span class="muted">{v.kind}</span><h3>{v.title}</h3><span class="go"><Icon name="play" size={18} />Xem trên YouTube</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Gallery />
+</Base>

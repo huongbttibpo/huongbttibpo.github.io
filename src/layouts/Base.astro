@@ -1,0 +1,57 @@
+---
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/be-vietnam-pro/700.css';
+import '../styles/global.css';
+import { profile } from '../data/content';
+interface Props { title?: string; description?: string }
+const { title, description = `${profile.name}, ${profile.title}. ${profile.tagline}` } = Astro.props;
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.title}`;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/du-an/', label: 'Dự án' },
+  { href: '/dao-tao/', label: 'Đào tạo & chia sẻ' },
+  { href: '/gioi-thieu/', label: 'Giới thiệu' },
+];
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-in">
+        <a href="/" class="brand">{profile.name}</a>
+        <nav aria-label="Điều hướng chính">
+          {nav.map((n) => (
+            <a href={n.href} class:list={{ on: path === n.href.replace(/\/$/, '') }}>{n.label}</a>
+          ))}
+          <a href="#lien-he" class="btn btn-sm">Liên hệ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main><slot /></main>
+
+    <footer id="lien-he" class="foot">
+      <div class="wrap">
+        <p class="eyebrow">Liên hệ</p>
+        <h2>Cùng trao đổi về nhu cầu của doanh nghiệp bạn</h2>
+        <p class="foot-lead">Gửi vài dòng về quy mô, ngành nghề và vấn đề đang gặp. Tôi sẽ trao đổi trực tiếp với bạn.</p>
+        <div class="foot-actions">
+          <a class="btn" href={`https://zalo.me/${profile.phone}`} target="_blank" rel="noopener">Nhắn Zalo {profile.phoneLabel}</a>
+          <a class="btn btn-ghost" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a class="btn btn-ghost" href={profile.facebook} target="_blank" rel="noopener">Fanpage iBPO</a>
+        </div>
+        <p class="foot-meta">© {new Date().getFullYear()} {profile.name} · <a href={profile.company} target="_blank" rel="noopener">ibpo.vn</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

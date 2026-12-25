@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { trainings, videos, articles } from '../data/content';
+---
+<Base title="Đào tạo & chia sẻ" description="Chủ đề đào tạo, webinar và bài viết về quy trình, quản lý và nghề quản lý chất lượng.">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Đào tạo và chia sẻ</h1>
+      <p class="lead">Các chủ đề về quy trình, quản lý và nghề quản lý chất lượng, rút ra từ công việc thực tế tại doanh nghiệp.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><h2>Chủ đề</h2></div>
+      <div class="grid g3">
+        {trainings.map((t) => <article class="card topic"><h3>{t.title}</h3><ul>{t.items.map((i) => <li>{i}</li>)}</ul></article>)}
+      </div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap">
+      <div class="head"><h2>Webinar và video</h2></div>
+      <div class="grid g3">
+        {videos.map((v) => (
+          <a class="card linkcard" href={v.url} target="_blank" rel="noopener">
+            <span class="muted">{v.kind}</span><h3>{v.title}</h3><span class="go"><Icon name="play" size={18} />Xem trên YouTube</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><h2>Bài viết về tôi và các dự án</h2></div>
+      <div class="grid g3">
+        {articles.map((a) => (
+          <a class="card linkcard" href={a.url} target="_blank" rel="noopener">
+            <span class="muted">{a.source}</span><h3>{a.title}</h3><span class="go">Đọc bài <Icon name="arrow" size={16} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

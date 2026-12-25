@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { industries } from '../data/content';
+const total = industries.reduce((n, g) => n + g.items.length, 0);
+---
+<Base title="Dự án" description={`${total} dự án xây dựng quy trình, ISO, KPI, nhân sự và chuyển đổi số đã tham gia, xếp theo nhóm ngành.`}>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>{total} dự án đã tham gia</h1>
+      <p class="lead">Gồm các dự án tư vấn và các hệ thống tôi xây dựng khi làm việc tại doanh nghiệp. Chọn nhóm ngành gần với bạn nhất.</p>
+      <nav class="jump" aria-label="Nhóm ngành">
+        {industries.map((g) => <a href={`#${g.id}`}>{g.name}<b>{g.items.length}</b></a>)}
+      </nav>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      {industries.map((g) => (
+        <div class="industry" id={g.id}>
+          <h2>{g.name}</h2>
+          <div>
+            {g.items.map((i) => <div class="row"><b>{i.org}</b><p class="field">{i.field}</p><p>{i.scope}</p></div>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

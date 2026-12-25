@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import outdoor from '../assets/ngoai-troi.jpg';
+import { profile, roles, positions, education, tools } from '../data/content';
+---
+<Base title="Giới thiệu" description={`${profile.name}: quá trình công tác, học vấn và chuyên môn.`}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Từ công nghệ thông tin đến xây hệ thống cho doanh nghiệp</h1>
+        <p class="role">{profile.name}, {profile.position}</p>
+        <p class="lead">Tôi tốt nghiệp Khoa CNTT, Đại học Bách khoa Hà Nội, rồi đi sâu vào quản lý chất lượng, an ninh thông tin và nhân sự. Trong thời gian làm quản lý, tôi đã tuyển chọn và đào tạo nhiều trưởng phòng và lãnh đạo cho các công ty.</p>
+      </div>
+      <div class="portrait">
+        <Image src={outdoor} alt={`${profile.name} trong áo đồng phục iBPO`} width={410} />
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><h2>Quá trình công tác</h2></div>
+      <ol class="timeline">
+        {roles.map((c) => <li><div class="when">{c.note}</div><div class="what"><h3>{c.title}</h3><p>{c.org}</p></div></li>)}
+      </ol>
+      <h3>Các vị trí từng đảm nhận</h3>
+      <div class="chips">{positions.map((t) => <span>{t}</span>)}</div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap grid g2" style="gap:48px">
+      <div><h2>Học vấn và đào tạo</h2><ul class="list-check">{education.map((e) => <li><Icon name="check" size={18} />{e}</li>)}</ul></div>
+      <div><h2>Tiêu chuẩn và công cụ</h2><div class="chips">{tools.map((t) => <span>{t}</span>)}</div></div>
+    </div>
+  </section>
+</Base>
